@@ -1,11 +1,13 @@
-# Mykaa: shop with certainty (Design Thinking project web app)
+# Serenity: shop with certainty (Design Thinking project web app)
+
+The site was called Mykaa in earlier drafts. The GitHub repo and the Supabase project keep their original name, `mykaa-shopping-demo`, and the optional Netlify variables keep the `MYKAA_` prefix, so nothing has to be reconfigured.
 
 Static front end (plain HTML/CSS/JS, no framework) with a **Supabase** backend (project `mykaa-shopping-demo`).
 Product photos are freely licensed Pexels images; if an image cannot load, a drawn illustration is shown instead.
 If the backend cannot be reached, the site falls back to the bundled demo data (footer shows "Offline demo mode"), so a live demo never breaks.
 
 ## Deploy on Netlify (about 3 minutes)
-**Option A, drag and drop:** go to app.netlify.com → *Add new site* → *Deploy manually* → drag `mykaa-netlify.zip` (or this folder) onto the page. Done.
+**Option A, drag and drop:** go to app.netlify.com → *Add new site* → *Deploy manually* → drag `serenity-netlify.zip` (or this folder) onto the page. Done.
 
 **Option B, from GitHub:** push this folder to a repo → Netlify → *Add new site* → *Import an existing project* → pick the repo.
 Build settings come from `netlify.toml` (publish directory `.`, build command `node scripts/write-config.js`).
@@ -17,7 +19,7 @@ After deploying, open the site once: the footer should say **● Live: Supabase*
 Click **Reset demo data** in the footer (resets every shopper in the database). Use the shopper switcher (**Priya ▾**) in the header.
 Top bar: **Before / after**, **Simple mode**, **हिंदी**, **Design thinking lens** (pale red F1–F11 tags: pain point, NEW chip, what the shopper feels, idea IDs).
 
-## What is new (concept K5 "Mykaa Risk Shift")
+## What is new (concept K5 "Serenity Risk Shift")
 *You choose the style. We carry the risk.* Every feature below moves a risk from the shopper to the platform. The app never names another shopping platform: the difference should be felt while using it.
 
 | # | Feature | Novelty | Where to see it |
@@ -49,7 +51,7 @@ Standard features (Shop the Look, delivery date, size chart) are kept, quietly, 
 - SQL lives in `supabase/`: `schema.sql`, then `upgrade-v2.sql` (verdict and case columns), `functions.sql`, `bootstrap.sql`, `seed.sql`. All of these are already applied to the `mykaa-shopping-demo` project. Rows are archived, never deleted.
 
 ## 8-step demo script (from 04-ten-tools/02-final-concept-and-features.md)
-1. **Pain first:** open **Before / after** (the 7 pains, typical app vs Mykaa), then the home page as **Priya**.
+1. **Pain first:** open **Before / after** (the 7 pains, typical app vs Serenity), then the home page as **Priya**.
 2. Tavi **Blue Ribbed Knit Co-ord Set** → **Fit Passport** "M fits you · 90%" with per-size return bars (F3) → **Honest Reviews** ledger (F8).
 3. Add to bag → **All-in Price + Price Lock**: the same price on the card, in the bag and at payment, held 24 h (F7). Place the order: **Packed-for-you** note.
 4. Switch to **Ananya** → Skinvibe **Serum Foundation SPF 20** → **Shade Passport** (F4) → **Freshness & Source Label**, "Doubt it?" (F6).

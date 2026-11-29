@@ -1,4 +1,4 @@
--- Mykaa server functions (v2). Totals and promises are computed here, so the shop cannot quietly change them. No DELETE anywhere: demo rows are archived.
+-- Serenity server functions (v2). Totals and promises are computed here, so the shop cannot quietly change them. No DELETE anywhere: demo rows are archived.
 create or replace function public.quote_cart(p_persona text)
 returns jsonb language plpgsql stable security definer set search_path = public as $$
 declare v_sub int; v_mrp int; v_val int := 0; v_code text; c record; v_base int; v_cand int;

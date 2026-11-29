@@ -1,4 +1,4 @@
-/* Mykaa demo dataset. Every product, brand, price, review and person here is fictional. */
+/* Serenity demo dataset. Every product, brand, price, review and person here is fictional. */
 (function () {
   let seed = 31;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };

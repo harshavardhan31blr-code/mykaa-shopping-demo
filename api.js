@@ -13,7 +13,7 @@
     } finally { clearTimeout(tm); }
   }
   const enc = encodeURIComponent;
-  window.MykaaAPI = {
+  window.SerenityAPI = {
     enabled: !!(C.supabaseUrl && C.supabaseKey),
     select: (table, query) => req('GET', `/${table}?${query || 'select=*'}`),
     insert: (table, rows) => req('POST', `/${table}`, rows, { Prefer: 'return=representation' }),

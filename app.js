@@ -1,9 +1,9 @@
-/* Mykaa: shop with certainty. Plain JS, no build step, works offline. */
+/* Serenity: shop with certainty. Plain JS, no build step, works offline. */
 (function () {
   const D = window.SS_DATA;
   const P = D.products;
   let byId = Object.fromEntries(P.map((p) => [p.id, p]));
-  const API = window.MykaaAPI; let ONLINE = false;
+  const API = window.SerenityAPI; let ONLINE = false;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -15,7 +15,7 @@
 
   /* ---------- design thinking lens ----------
      Each tag names the pain it answers (ranked in 01-research/04-pain-points-deep-dive.md), what the shopper feels
-     with Mykaa, and where in our design thinking funnel it came from. */
+     with Serenity, and where in our design thinking funnel it came from. */
   const LENS = {
     F1: ['Doorstep Verdict', 'NEW', 'Pain #1 "They rejected my return and kept my money" (severity 5 × frequency 4 = 20)', 'You watch the photos being taken and the refund is decided before the courier leaves.', 'Rakesh, Priya', 'Empathy map: Feel ("treated as a suspect") · Journey low point: Return · Ideas I01, I02, I04–I07'],
     F2: ['Refund Clock', 'NEW', 'Pain #2 "There is no human. The bot loops and closes my ticket" (20)', 'You always know who has your case, how long they have left, and what you are owed if they are late.', 'Rakesh', 'Empathy map: Hear / Pain · Journey low point: Support · Ideas I11–I16, I20, I21'],
@@ -286,7 +286,7 @@
   // F6 Freshness & Source Label: source chain and a unit code for beauty items.
   function sourceChain(p) {
     const h = hashN('s' + p.id), dist = ['Lotus Distributors, Bhiwandi (authorised)', 'Aurum Beauty Supply, Delhi (authorised)', 'Coral Trade Links, Chennai (authorised)'][h % 3];
-    return [{ k: 'Made by', v: p.brand, d: p.mfg ? 'on ' + fmtIso(p.mfg) : '' }, { k: 'Distributor', v: p.soldByBrand ? 'Direct from ' + p.brand : dist, d: 'Invoice #' + (h % 9000 + 1000) }, { k: 'Mykaa warehouse', v: ['Bhiwandi', 'Hoskote', 'Gurugram'][h % 3], d: 'Stored at 18–24 °C' }];
+    return [{ k: 'Made by', v: p.brand, d: p.mfg ? 'on ' + fmtIso(p.mfg) : '' }, { k: 'Distributor', v: p.soldByBrand ? 'Direct from ' + p.brand : dist, d: 'Invoice #' + (h % 9000 + 1000) }, { k: 'Serenity warehouse', v: ['Bhiwandi', 'Hoskote', 'Gurugram'][h % 3], d: 'Stored at 18–24 °C' }];
   }
   const unitCode = (p, extra) => 'MYK-' + p.id + '-' + ((hashN(p.id + (extra || '')) % 900000) + 100000).toString(36).toUpperCase();
   function qrSvg(code) {
@@ -467,11 +467,11 @@
 
     // Guest
     const popular = P.slice().sort((a, b) => b.popularity - a.popularity);
-    return hero('guest', 'Welcome to Mykaa', `You choose the style.<br><em>We carry the risk.</em>`,
+    return hero('guest', 'Welcome to Serenity', `You choose the style.<br><em>We carry the risk.</em>`,
       'Returns decided at your door. A named person if anything goes wrong. The price on the card is the price you pay.',
       `<button class="btn primary" data-act="onboard">Set up my Fit & Shade Passport</button><a class="btn ghost-l" href="#/promises">See all 9 promises</a>`,
       stat('₹0', 'added at checkout, ever') + stat('Final at the door', 'no warehouse can reject your return later') + stat('₹25/day', 'paid to you when we are late') + stat('30 sec', 'to set up your Fit Passport'))
-      + `<div class="sec-title">The Mykaa promises ${badgeNew()}</div><div class="pgrid">${PROMISES.map(promiseCard).join('')}</div>`
+      + `<div class="sec-title">The Serenity promises ${badgeNew()}</div><div class="pgrid">${PROMISES.map(promiseCard).join('')}</div>`
       + rail('Popular right now', popular, '#/c/all', {})
       + `<div class="sec-title">${t('Shop by category')}</div>${tiles(['women', 'men', 'beauty', 'footwear', 'accessories'])}`
       + rail('Real price drops', P.filter((p) => p.price <= Math.min(...p.priceHistory) && p.disc >= 20), '#/c/all?sort=disc', {})
@@ -491,10 +491,10 @@
       ['F8', 'Reviews feel fake or filtered', 'Moderation ledger (how many held back and why, never for being negative), people-like-me filter, returns-rate badge.'],
       ['F9', 'Punished for returning', 'A Good Shopper Score that rewards keeping, with rules shown. A return caused by us never counts.']
     ];
-    return `<h2>The 9 Mykaa promises</h2><p class="lead-line">“You choose the style. We carry the risk.”</p><p class="muted">Nine promises. Each one takes a risk off you.</p>
+    return `<h2>The 9 Serenity promises</h2><p class="lead-line">“You choose the style. We carry the risk.”</p><p class="muted">Nine promises. Each one takes a risk off you.</p>
     <div class="pgrid">${PROMISES.map(promiseCard).join('')}</div>
     <div class="sec-title">The pain, and what you get instead</div>
-    <div class="scroll-x"><table class="cmpt gap"><tr><th>#</th><th>Shopper pain</th><th class="mk">With Mykaa</th></tr>
+    <div class="scroll-x"><table class="cmpt gap"><tr><th>#</th><th>Shopper pain</th><th class="mk">With Serenity</th></tr>
     ${rows.map((r) => `<tr><th>${r[0]}</th><td><b>${r[1]}</b></td><td class="mk">${r[2]}</td></tr>`).join('')}</table></div>`;
   };
 
@@ -610,7 +610,7 @@
         <div class="freshgrid"><div><small>Batch</small><b>${p.batch}</b></div><div><small>Made</small><b>${fmtIso(p.mfg)}</b></div><div><small>Expires</small><b>${fmtIso(p.expiry)}</b></div><div><small>Shelf life today</small><b>${monthsLeft} months</b></div></div>
         <div class="chain">${sourceChain(p).map((c, i) => `<div class="ch"><span class="ch-n">${i + 1}</span><div><small>${c.k}</small><b>${esc(c.v)}</b><small>${esc(c.d)}</small></div></div>`).join('<span class="ch-arrow">→</span>')}</div>
         <div class="row unitrow">${qrSvg(unitCode(p))}<div class="small"><b>Every unit carries its own code</b> (${unitCode(p)}). Scan it to see this label.<br>Think it is fake? <b>"Doubt it?"</b> accepts opened products and refunds you while the brand's lab tests it.</div></div></div>${dt('F6')}` :
-      `<div class="box auth"><h4>🔒 Genuine</h4><div class="authgrid"><div><small>Source</small><b>${p.soldByBrand ? 'Sourced directly from ' + esc(p.brand) : 'Authorised distributor, invoice verified'}</b></div><div><small>Seller</small><b>Mykaa Retail (fulfilled by us)</b></div><div><small>Packed with</small><b>Photo and sealed weight</b></div></div></div>`;
+      `<div class="box auth"><h4>🔒 Genuine</h4><div class="authgrid"><div><small>Source</small><b>${p.soldByBrand ? 'Sourced directly from ' + esc(p.brand) : 'Authorised distributor, invoice verified'}</b></div><div><small>Seller</small><b>Serenity Retail (fulfilled by us)</b></div><div><small>Packed with</small><b>Photo and sealed weight</b></div></div></div>`;
     const led = modLedger(p);
     const retChip = sr ? (() => { const r = sr.reduce((a, b) => (b.pct > a.pct ? b : a)); return `<span class="tag pink">Returned by ${100 - p.keepRate}% · top reason: ${esc(r.reason.toLowerCase())}</span>`; })() : `<span class="tag">Returned by ${100 - p.keepRate}%</span>`;
     return `<div class="crumbs"><a href="#/">Home</a> / <a href="#/c/${p.cat}">${t(cat.name)}</a> / ${esc(p.sub)} / <b>${esc(p.brand)}</b></div>
@@ -891,7 +891,7 @@
       ${grid(items)}${picker}`;
   };
 
-  /* ---------- Before / after: the 7 pains, today vs Mykaa ---------- */
+  /* ---------- Before / after: the 7 pains, today vs Serenity ---------- */
   V['before-after'] = () => {
     const p = byId[1002]; const f = fitInfo(p);
     const pains = [
@@ -903,8 +903,8 @@
       ['#6', 'The price I clicked isn\'t the price I pay', `Listing ₹${(p.price - 120).toLocaleString('en-IN')}, then +₹29 platform, +₹39 packaging, +₹79 delivery, pre-ticked ₹10 donation.`, `Price Lock: ${inr(p.price)} on the listing is the total. Higher at checkout? The gap is refunded.`, 'bag'],
       ['#7', 'The 4.5★ reviews lie', 'Top reviews only. No way to know what was removed.', 'Honest Reviews: how many removed and why (never for being negative), people-like-me filter, return rate.', 'p/1002']
     ];
-    return `<h2>Before and after</h2><p class="muted">Seven things that go wrong when you shop online, and what Mykaa does instead.</p>${dt('X3')}
-    <div class="ba7">${pains.map((x) => `<div class="ba-row"><div class="ba-pain"><span class="rank">${x[0]}</span>“${esc(x[1])}”</div><div class="ba-before"><small>The pain today</small>${x[2]}</div><div class="ba-after"><small>Mykaa</small>${x[3]} <a href="#/${x[4]}">See it →</a></div></div>`).join('')}</div>
+    return `<h2>Before and after</h2><p class="muted">Seven things that go wrong when you shop online, and what Serenity does instead.</p>${dt('X3')}
+    <div class="ba7">${pains.map((x) => `<div class="ba-row"><div class="ba-pain"><span class="rank">${x[0]}</span>“${esc(x[1])}”</div><div class="ba-before"><small>The pain today</small>${x[2]}</div><div class="ba-after"><small>Serenity</small>${x[3]} <a href="#/${x[4]}">See it →</a></div></div>`).join('')}</div>
     <div class="sec-title">The same product page</div>
     <div class="ba">
       <div class="bcol before"><div class="bhead">Without these promises</div>
@@ -917,7 +917,7 @@
         <div class="fees"><b>At checkout you discover:</b><div class="r"><span>Platform fee</span><span>+₹29</span></div><div class="r"><span>Packaging fee</span><span>+₹39</span></div><div class="r"><span>Delivery</span><span>+₹79</span></div><div class="r"><span>"Donate ₹10" (pre-ticked)</span><span>+₹10</span></div><div class="r tot"><span>You actually pay</span><span>${inr(p.price - 120 + 157)}</span></div></div>
         <div class="small">Returns: checked at the warehouse, refund in 7–10 working days. Help: chatbot.</div>
       </div>
-      <div class="bcol after"><div class="bhead">Mykaa</div>
+      <div class="bcol after"><div class="bhead">Serenity</div>
         <div class="bart">${productArt(p)}</div>
         <b>${esc(p.brand)}</b> <span class="muted">${esc(p.name)}</span>
         <div class="price"><b>${inr(p.price)}</b><s>${inr(p.mrp)}</s><span class="off">(${p.disc}% OFF)</span></div>
@@ -1049,12 +1049,12 @@
       case 'wish-bag': if (addToBag(id)) { S.wish = S.wish.filter((x) => x !== id); save(); rerender(); } break;
       case 'share-cart': {
         const lines = S.bag.map((i, n) => `${n + 1}. ${byId[i.id].brand} ${byId[i.id].name} (${i.size}) – ${inr(byId[i.id].price * i.qty)}`).join('\n');
-        const txt = `${U.short} wants your opinion before buying on Mykaa:\n${lines}\nTotal: ${inr(bagTotals(S.bag).total)} (all-in)\nReply 👍 or 👎`;
+        const txt = `${U.short} wants your opinion before buying on Serenity:\n${lines}\nTotal: ${inr(bagTotals(S.bag).total)} (all-in)\nReply 👍 or 👎`;
         modal(`<h3>Ask family for a second opinion</h3><p class="muted small top0">Send this on WhatsApp or SMS. They can reply without installing anything.</p><textarea id="shareTxt" rows="7" readonly>${esc(txt)}</textarea><div class="row right mt12"><button class="btn" data-close>Close</button><button class="btn primary" data-act="copy-share">Copy message</button></div>`);
         break;
       }
       case 'copy-share': { const ta = $('#shareTxt'); const done = () => toast('Copied. Paste it in WhatsApp.'); try { navigator.clipboard.writeText(ta.value).then(done, () => { ta.select(); toast('Selected. Press Ctrl+C to copy.'); }); } catch (err) { ta.select(); toast('Selected. Press Ctrl+C to copy.'); } break; }
-      case 'pledge': modal(`<h3>🛡️ Our no dark patterns pledge</h3><p class="small top0">India's CCPA guidelines (2023) list 13 dark patterns. Mykaa uses none of them:</p><ol class="pledge-list">${['False urgency (fake timers, "only 2 left")', 'Basket sneaking (items or fees added without asking)', 'Confirm shaming ("No, I don\'t like saving money")', 'Forced action (sign up or share contacts to continue)', 'Subscription trap (hard to cancel)', 'Interface interference (hiding the cheaper option)', 'Bait and switch', 'Drip pricing (fees revealed at checkout)', 'Disguised advertisements', 'Nagging (repeated pop-ups and pushes)', 'Trick questions (confusing opt-outs)', 'SaaS billing (silent recurring charges)', 'Rogue malware (fake "free" downloads)'].map((x) => `<li>✓ No ${x.charAt(0).toLowerCase() + x.slice(1)}</li>`).join('')}</ol><button class="btn primary" data-close>Close</button>`); break;
+      case 'pledge': modal(`<h3>🛡️ Our no dark patterns pledge</h3><p class="small top0">India's CCPA guidelines (2023) list 13 dark patterns. Serenity uses none of them:</p><ol class="pledge-list">${['False urgency (fake timers, "only 2 left")', 'Basket sneaking (items or fees added without asking)', 'Confirm shaming ("No, I don\'t like saving money")', 'Forced action (sign up or share contacts to continue)', 'Subscription trap (hard to cancel)', 'Interface interference (hiding the cheaper option)', 'Bait and switch', 'Drip pricing (fees revealed at checkout)', 'Disguised advertisements', 'Nagging (repeated pop-ups and pushes)', 'Trick questions (confusing opt-outs)', 'SaaS billing (silent recurring charges)', 'Rogue malware (fake "free" downloads)'].map((x) => `<li>✓ No ${x.charAt(0).toLowerCase() + x.slice(1)}</li>`).join('')}</ol><button class="btn primary" data-close>Close</button>`); break;
       case 'place': {
         if (G.who === 'guest') { const nm = $('#g-name').value.trim(), ph = $('#g-phone').value.trim(), pin = $('#g-pin').value.trim(); if (!nm || !/^\d{10}$/.test(ph) || !/^\d{6}$/.test(pin)) { toast('Add your name, a 10-digit mobile and a 6-digit pincode'); break; } S.pin = pin; }
         if (ONLINE) {
@@ -1201,7 +1201,7 @@
     document.body.classList.toggle('simple', G.simple);
     document.documentElement.lang = G.lang === 'hi' ? 'hi' : 'en';
     $('#catnav').innerHTML = D.CATS.map((c) => `<a href="#/c/${c.id}">${t(c.name)}</a>`).join('') + `<a href="#/promises" class="lookl">✦ Promises</a>`;
-    $('#mnav').innerHTML = `<a href="#/promises">✦ Mykaa promises</a>` + D.CATS.map((c) => `<a href="#/c/${c.id}">${t(c.name)}</a>`).join('') + `<a href="#/orders">${t('My orders')}</a><a href="#/before-after">Before / after</a><a href="#/look">${t('Shop the Look')}</a>`;
+    $('#mnav').innerHTML = `<a href="#/promises">✦ Serenity promises</a>` + D.CATS.map((c) => `<a href="#/c/${c.id}">${t(c.name)}</a>`).join('') + `<a href="#/orders">${t('My orders')}</a><a href="#/before-after">Before / after</a><a href="#/look">${t('Shop the Look')}</a>`;
     $('#lblProfile').textContent = t('Profile'); $('#lblWish').textContent = t('Wishlist'); $('#lblBag').textContent = t('Bag');
     $('#whoBtn').innerHTML = `<span class="av av-${G.who}">${U.short[0]}</span><span class="who-txt">${esc(U.short)} ▾</span>`;
     $('#simpleBtn').classList.toggle('on', G.simple); $('#simpleBtn').textContent = G.simple ? '✓ Simple mode' : 'Simple mode';
@@ -1229,7 +1229,7 @@
   async function boot() {
     const st = $('#backendState');
     if (API && API.enabled) {
-      app.innerHTML = '<div class="empty"><div class="spinner"></div><p>Loading Mykaa…</p></div>';
+      app.innerHTML = '<div class="empty"><div class="spinner"></div><p>Loading Serenity…</p></div>';
       try { await loadCatalog(); await loadUser(G.who); ONLINE = true; } catch (e) { console.warn('Backend unavailable, using offline demo data', e); ONLINE = false; }
     }
     if (st) { st.textContent = ONLINE ? '● Live: Supabase' : '● Offline demo mode'; st.className = 'backend ' + (ONLINE ? 'on' : 'off'); }
