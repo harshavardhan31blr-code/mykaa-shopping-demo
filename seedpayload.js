@@ -16,7 +16,8 @@
       address: u.address, profile: u.profile || null, notify: { orders: true, priceDrop: false, offers: false },
       seed: {
         pin: u.pin, profile: u.profile || null, cart: D.seedCart[u.key] || [], wish: D.seedWish[u.key] || [],
-        orders: (D.orders[u.key] || []).map((o) => ({ id: o.id, daysAgo: ago(o.date), stage: o.stage, pay: o.pay || 'upi', items: o.items.map((it) => Object.assign({ id: it.id, size: it.size, qty: it.qty }, it.ret ? { ret: { type: it.ret.type, step: it.ret.step, reason: it.ret.reason, to: it.ret.to || null, instant: !!(u.trusted && it.ret.type === 'refund' && it.ret.step >= 4), daysAgo: it.ret.times.map(ago) } } : {})) }))
+        orders: (D.orders[u.key] || []).map((o) => ({ id: o.id, daysAgo: ago(o.date), stage: o.stage, pay: o.pay || 'upi', items: o.items.map((it) => Object.assign({ id: it.id, size: it.size, qty: it.qty }, it.ret ? { ret: { type: it.ret.type, step: it.ret.step, reason: it.ret.reason, to: it.ret.to || null, instant: it.ret.type === 'refund', verdict: it.ret.verdict || null, verdictNote: it.ret.verdictNote || null, daysAgo: it.ret.times.map(ago) } } : {})) })),
+        cases: (D.cases[u.key] || []).map((c) => ({ id: c.id, order: c.order, item: c.item, kind: c.kind, agent: c.agent, openedHours: c.openedHours, promisedHours: c.promisedHours, stage: c.stage, status: c.status, note: c.note }))
       }
     }));
     return { products, reviews, looks, coupons, personas };

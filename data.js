@@ -161,19 +161,19 @@
   const users = {
     priya: {
       key: 'priya', name: 'Priya Sharma', short: 'Priya', age: 22, city: 'Bengaluru', pin: '560034', phone: '98XXXXXX14', label: 'Trend Chaser',
-      lens: 'Myntra lens', trusted: true, trust: { keepRate: 91, accountYears: 3, orders: 46 }, prefersCod: false,
+      lens: 'Myntra lens', trusted: true, trust: { keepRate: 82, accountYears: 3, orders: 46 }, prefersCod: false,
       profile: { height: 160, weight: '', usualSize: 'M', brandSizes: 'M in Kaia Studio, M in Tavi', body: 'Pear', shoe: 'UK 5', skinDepth: 45, undertone: 'warm', skinType: 'Oily' },
       address: { label: 'Home', line: '14, 6th Main, Koramangala 4th Block', city: 'Bengaluru' }
     },
     ananya: {
       key: 'ananya', name: 'Ananya Kulkarni', short: 'Ananya', age: 27, city: 'Pune', pin: '411014', phone: '97XXXXXX03', label: 'Beauty Researcher',
-      lens: 'Nykaa lens', trusted: true, trust: { keepRate: 94, accountYears: 5, orders: 71 }, prefersCod: false,
+      lens: 'Nykaa lens', trusted: true, trust: { keepRate: 91, accountYears: 5, orders: 71 }, prefersCod: false,
       profile: { height: 165, weight: '', usualSize: 'S', brandSizes: 'S in Noor & Co, S in Aaravi', body: 'Hourglass', shoe: 'UK 6', skinDepth: 55, undertone: 'neutral', skinType: 'Combination' },
       address: { label: 'Home', line: 'B-702, Sai Heights, Viman Nagar', city: 'Pune' }
     },
     rakesh: {
       key: 'rakesh', name: 'Rakesh Verma', short: 'Rakesh', age: 34, city: 'Indore', pin: '452010', phone: '94XXXXXX88', label: 'Careful Value Seeker',
-      lens: 'Tier-2 shopper', trusted: false, trust: { keepRate: 82, accountYears: 0.3, orders: 3 }, prefersCod: true,
+      lens: 'Tier-2 shopper', trusted: false, trust: { keepRate: 64, accountYears: 0.3, orders: 11 }, prefersCod: true,
       profile: { height: 175, weight: '', usualSize: 'L', brandSizes: 'L in Northloop', body: 'Rectangle', shoe: 'UK 9', skinDepth: 65, undertone: 'warm', skinType: 'Normal' },
       address: { label: 'Home', line: '27, Scheme No. 54, Vijay Nagar', city: 'Indore' }
     },
@@ -184,11 +184,11 @@
   };
 
   // Orders per persona. status: forward stage; ret: return/refund tracker state.
-  const T = '2026-11-29';
+  const T = (() => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); })(); // always today, so the demo dates stay fresh
   const orders = {
     priya: [
       { id: 'MK240981', date: addDays(T, -12), items: [{ id: 1002, size: 'M', qty: 1 }], stage: 4 },
-      { id: 'MK241102', date: addDays(T, -9), items: [{ id: 1005, size: 'S', qty: 1, ret: { type: 'exchange', step: 3, reason: 'Too small', to: 'M', times: [addDays(T, -5), addDays(T, -4), addDays(T, -4), addDays(T, -3)] } }], stage: 4 },
+      { id: 'MK241102', date: addDays(T, -9), items: [{ id: 1005, size: 'S', qty: 1, ret: { type: 'exchange', step: 3, verdict: 'accepted', reason: 'Too small', to: 'M', times: [addDays(T, -5), addDays(T, -4), addDays(T, -4), addDays(T, -3)] } }], stage: 4 },
       { id: 'MK241256', date: addDays(T, -6), items: [{ id: 1013, size: 'M', qty: 1, ret: { type: 'refund', step: 2, reason: 'Not as pictured', times: [addDays(T, -2), addDays(T, -1), T] } }], stage: 4 },
       { id: 'MK241337', date: addDays(T, -2), items: [{ id: 1031, size: 'UK 5', qty: 1 }, { id: 1049, size: '240 Honey', qty: 1 }], stage: 3 },
       { id: 'MK241390', date: addDays(T, -1), items: [{ id: 1017, size: 'M', qty: 1 }], stage: 2 }
@@ -196,16 +196,26 @@
     ananya: [
       { id: 'MK239870', date: addDays(T, -20), items: [{ id: 1047, size: '320 Caramel', qty: 1 }, { id: 1007, size: 'S', qty: 1 }], stage: 4 },
       { id: 'MK240455', date: addDays(T, -11), items: [{ id: 1058, size: 'One Size', qty: 1 }, { id: 1062, size: 'One Size', qty: 1 }], stage: 4 },
-      { id: 'MK241008', date: addDays(T, -8), items: [{ id: 1009, size: 'S', qty: 1, ret: { type: 'refund', step: 4, reason: 'Quality issue', times: [addDays(T, -6), addDays(T, -5), addDays(T, -5), addDays(T, -5)] } }], stage: 4 },
-      { id: 'MK241311', date: addDays(T, -3), items: [{ id: 1056, size: 'Mauve Muse', qty: 1 }], stage: 3 },
+      { id: 'MK241008', date: addDays(T, -8), items: [{ id: 1009, size: 'S', qty: 1, ret: { type: 'refund', step: 4, verdict: 'accepted', reason: 'Quality issue', times: [addDays(T, -6), addDays(T, -5), addDays(T, -5), addDays(T, -5)] } }], stage: 4 },
+      { id: 'MK241311', date: addDays(T, -4), items: [{ id: 1056, size: 'Mauve Muse', qty: 1, ret: { type: 'refund', step: 4, verdict: 'accepted', reason: 'Suspected fake (Doubt it? claim)', times: [addDays(T, -1), addDays(T, -1), addDays(T, -1), addDays(T, -1)] } }], stage: 4 },
       { id: 'MK241377', date: addDays(T, -1), items: [{ id: 1060, size: 'One Size', qty: 1 }], stage: 1 }
     ],
     rakesh: [
-      { id: 'MK240600', date: addDays(T, -15), items: [{ id: 1021, size: 'L', qty: 1 }], stage: 4, pay: 'cod' },
-      { id: 'MK241020', date: addDays(T, -7), items: [{ id: 1029, size: 'UK 10', qty: 1, ret: { type: 'refund', step: 2, reason: 'Too large', times: [addDays(T, -3), addDays(T, -2), addDays(T, -1)] } }], stage: 4, pay: 'cod' },
+      { id: 'MK240600', date: addDays(T, -15), items: [{ id: 1021, size: 'L', qty: 1, ret: { type: 'refund', step: 3, verdict: 'accepted', reason: 'Too large', times: [addDays(T, -7), addDays(T, -6), addDays(T, -5)] } }], stage: 4, pay: 'cod' },
+      { id: 'MK241020', date: addDays(T, -7), items: [{ id: 1029, size: 'UK 10', qty: 1, ret: { type: 'refund', step: 3, verdict: 'declined', verdictNote: 'Courier marked: sole looks worn', reason: 'Too large', times: [addDays(T, -4), addDays(T, -4), addDays(T, -3)] } }], stage: 4, pay: 'cod' },
       { id: 'MK241355', date: addDays(T, -2), items: [{ id: 1040, size: 'One Size', qty: 1 }], stage: 3, pay: 'cod' }
     ],
     guest: []
+  };
+
+  // Open cases on the Refund Clock (a promised deadline, a named owner, ₹25 a day if we are late).
+  const cases = {
+    priya: [], guest: [],
+    ananya: [{ id: 'MK-C4390', order: 'MK241311', item: 1056, kind: 'authenticity', agent: 'Meera', openedHours: 26, promisedHours: -142, stage: 2, status: 'Refunded ₹600 now. The brand lab is testing your unit.', note: 'The smell is off and the batch code is printed crooked.' }],
+    rakesh: [
+      { id: 'MK-C4471', order: 'MK241020', item: 1029, kind: 'appeal', agent: 'Kavya', openedHours: 2, promisedHours: -22, stage: 1, status: 'Kavya is reviewing your doorstep photos', note: 'I only tried them indoors on the carpet. The sole is clean.' },
+      { id: 'MK-C4402', order: 'MK240600', item: 1021, kind: 'refund', agent: 'Arjun', openedHours: 120, promisedHours: 73, stage: 1, status: 'Bank transfer of ₹937 for your COD return is late. Arjun is chasing the bank.', note: null }
+    ]
   };
 
   const looks = [
@@ -223,5 +233,5 @@
 
   const seedCart = { priya: [{ id: 1006, size: 'M', qty: 1 }], ananya: [{ id: 1059, size: 'One Size', qty: 1 }], rakesh: [], guest: [] };
   const seedWish = { priya: [1004, 1032, 1036], ananya: [1048, 1054], rakesh: [1022], guest: [] };
-  window.SS_DATA = { seedCart, seedWish, products, CATS, COLORS, users, orders, looks, coupons, SIZE_SETS, BASE_SHADES, LIP_SHADES, TODAY: T };
+  window.SS_DATA = { cases, seedCart, seedWish, products, CATS, COLORS, users, orders, looks, coupons, SIZE_SETS, BASE_SHADES, LIP_SHADES, TODAY: T };
 })();
