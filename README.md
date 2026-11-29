@@ -15,10 +15,10 @@ After deploying, open the site once: the footer should say **● Live: Supabase*
 
 ## Before the class demo
 Click **Reset demo data** in the footer (resets every shopper in the database). Use the shopper switcher (**Priya ▾**) in the header.
-Top bar: **Before / after**, **Simple mode**, **हिंदी**, **Design thinking lens** (pale red F1–F11 tags: pain point, NEW chip, how Myntra / Nykaa compare, idea IDs).
+Top bar: **Before / after**, **Simple mode**, **हिंदी**, **Design thinking lens** (pale red F1–F11 tags: pain point, NEW chip, what the shopper feels, idea IDs).
 
 ## What is new (concept K5 "Mykaa Risk Shift")
-*Myntra and Nykaa made shopping inspiring; neither made it safe.* Every feature below moves a risk from the shopper to the platform, and none of them exists on Myntra or Nykaa today.
+*You choose the style. We carry the risk.* Every feature below moves a risk from the shopper to the platform. The app never names another shopping platform: the difference should be felt while using it.
 
 | # | Feature | Novelty | Where to see it |
 |---|---|---|---|
@@ -34,7 +34,7 @@ Top bar: **Before / after**, **Simple mode**, **हिंदी**, **Design thin
 | F10 | Simple Mode | NEW EXTENSION | Top bar |
 | F11 | Notification budget | NEW EXTENSION | Profile: 0 / 2 / 5 offers a week |
 
-Features that already exist on other apps (Shop the Look, delivery date, size chart) are kept in the background and labelled **Exists on other apps**.
+Standard features (Shop the Look, delivery date, size chart) are kept, quietly, in the background.
 
 ## Backend (Supabase)
 - Tables: products, reviews, looks, coupons, personas, cart_items, wishlist, orders, order_items, returns, support_tickets, events.
@@ -50,4 +50,4 @@ Features that already exist on other apps (Shop the Look, delivery date, size ch
 5. My orders → **Packed-for-you Proof**: "Record unboxing, get a replacement now" (F5) → Mauve Muse lipstick "Doubt it?" case on the **Refund Clock**.
 6. Switch to **Rakesh** → My orders → Stridex sneakers **declined at the door** with 4 photos, appeal open with Kavya (F1) → **Refund Clock**: COD refund 3 days late, "₹75 owed to you so far", ladder at grievance officer, "It's fixed, close it" (F2).
 7. Profile → **Good Shopper Score** 64 with every rule (F9) → **Simple Mode** and **Notification budget** (F10, F11) → **Design thinking lens** (F12).
-8. Close: *"Myntra and Nykaa made shopping inspiring; neither made it safe."*
+8. Close: *"You choose the style. We carry the risk."*

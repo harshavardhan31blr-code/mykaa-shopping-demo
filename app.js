@@ -14,25 +14,25 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
   /* ---------- design thinking lens ----------
-     Each tag names the pain it answers (ranked in 01-research/04-pain-points-deep-dive.md), what Myntra and Nykaa offer today
-     (01-research/05-competitor-feature-gap.md), and where in our design thinking funnel it came from. */
+     Each tag names the pain it answers (ranked in 01-research/04-pain-points-deep-dive.md), what the shopper feels
+     with Mykaa, and where in our design thinking funnel it came from. */
   const LENS = {
-    F1: ['Doorstep Verdict', 'NEW', 'Pain #1 "They rejected my return and kept my money" (severity 5 × frequency 4 = 20)', 'Myntra: instant refund at pickup in some pin codes, but warehouse QC can still reject later and no photos are shared. Nykaa: refund starts only after the item reaches Nykaa.', 'Rakesh, Priya', 'Empathy map: Feel ("treated as a suspect") · Journey low point: Return · Ideas I01, I02, I04–I07'],
-    F2: ['Refund Clock', 'NEW', 'Pain #2 "There is no human. The bot loops and closes my ticket" (20)', 'Neither shows a deadline, a named owner, an escalation ladder or shopper-only closing, and neither pays when late.', 'Rakesh', 'Empathy map: Hear / Pain · Journey low point: Support · Ideas I11–I16, I20, I21'],
-    F3: ['Fit Passport', 'NEW EXT.', 'Pain #3 "I\'m gambling on size every time" (20)', 'Myntra: a black-box size suggestion (parity on its own); no brand-to-brand table or per-size return rate. Nykaa Fashion: no live fit tool.', 'Priya', 'Empathy map: Think · Journey low point: Evaluate · Ideas I22–I26, I30'],
-    F4: ['Shade Passport + Shade-safe Promise', 'NEW', 'Pain #3 "...and shade" (20): an opened lipstick usually cannot be returned', 'Both have virtual try-on (parity). Neither maps your shade across brands or takes back a wrong shade once swatched.', 'Ananya', 'Empathy map: Think / Fear · Ideas I31, I32, I35, I37'],
-    F5: ['Packed-for-you Proof', 'NEW', 'Pain #4 "Wrong item, empty box, and I have to prove it" (16)', 'Myntra: open-box delivery, but accepting it voids later claims. Nykaa: none. Neither shows a packing photo or sealed weight.', 'Ananya, Priya', 'Empathy map: Feel ("unboxing anxiety") · Journey low point: Unbox · Ideas I38–I41, I43, I44'],
-    F6: ['Freshness & Source Label', 'NEW', 'Pain #5 "Is this genuine? Is it about to expire?" (15)', 'Nykaa: authenticity claim, expiry patchy and sometimes stale; opened products cannot be contested. Myntra: not found.', 'Ananya', 'Empathy map: Think / Fear · Ideas I46–I50, I52, I53'],
-    F7: ['All-in Price + Price Lock', 'NEW', 'Pain #6 "The price I clicked isn\'t the price I pay" (15)', 'Both add fees at checkout. Neither holds the bag price or refunds a later drop.', 'Rakesh', 'Empathy map: Say / Do · Journey low point: Checkout · Ideas I55–I61'],
-    F8: ['Honest Reviews', 'NEW', 'Pain #7 "The 4.5★ reviews lie" (12)', 'Nykaa shows the star split (parity). Neither shows how many reviews were held back and why, a returns-rate badge or a people-like-me filter.', 'Priya, Ananya', 'Empathy map: See / Hear · Ideas I63–I65, I68, I69'],
-    F9: ['Good Shopper Score', 'NEW', 'Pains #1 and #3, hidden pain "being treated as a suspect"', 'Myntra charges fees and removes benefits for frequent returners. Nykaa: not found.', 'Priya, Ananya, Rakesh', 'Six Thinking Hats (Green) · Ideas I71, I72'],
-    F10: ['Simple Mode', 'NEW EXT.', 'Second tier: built for metro English speakers', 'Myntra: vernacular planned (2023), not confirmed. Nykaa: none. Verify on the live apps before claiming.', 'Rakesh', 'Co-creation · Ideas I73, I74'],
-    F11: ['Notification budget', 'NEW EXT.', 'Second tier: notification spam', 'Neither lets the shopper cap offers per week.', 'All', 'Idea I75'],
-    X1: ['Shop the Look', 'EXISTS ON OTHER APPS', 'Second tier: "I can\'t find the Instagram look"', 'Myntra already has visual search and Shop the Look. Not claimed as ours.', 'Priya', 'Cut by the novelty filter'],
-    X2: ['Ask family for a second opinion', 'DEMO AID', 'New shoppers hand the phone to family (empathy map)', 'Share links exist on both apps. Optional.', 'Rakesh', 'Co-creation'],
+    F1: ['Doorstep Verdict', 'NEW', 'Pain #1 "They rejected my return and kept my money" (severity 5 × frequency 4 = 20)', 'You watch the photos being taken and the refund is decided before the courier leaves.', 'Rakesh, Priya', 'Empathy map: Feel ("treated as a suspect") · Journey low point: Return · Ideas I01, I02, I04–I07'],
+    F2: ['Refund Clock', 'NEW', 'Pain #2 "There is no human. The bot loops and closes my ticket" (20)', 'You always know who has your case, how long they have left, and what you are owed if they are late.', 'Rakesh', 'Empathy map: Hear / Pain · Journey low point: Support · Ideas I11–I16, I20, I21'],
+    F3: ['Fit Passport', 'NEW EXT.', 'Pain #3 "I\'m gambling on size every time" (20)', 'You pick a size with a reason, not a guess.', 'Priya', 'Empathy map: Think · Journey low point: Evaluate · Ideas I22–I26, I30'],
+    F4: ['Shade Passport + Shade-safe Promise', 'NEW', 'Pain #3 "...and shade" (20): an opened lipstick usually cannot be returned', 'You can try a shade without the fear of being stuck with it.', 'Ananya', 'Empathy map: Think / Fear · Ideas I31, I32, I35, I37'],
+    F5: ['Packed-for-you Proof', 'NEW', 'Pain #4 "Wrong item, empty box, and I have to prove it" (16)', 'You can see your parcel was packed right before it reaches you.', 'Ananya, Priya', 'Empathy map: Feel ("unboxing anxiety") · Journey low point: Unbox · Ideas I38–I41, I43, I44'],
+    F6: ['Freshness & Source Label', 'NEW', 'Pain #5 "Is this genuine? Is it about to expire?" (15)', 'You know the unit is genuine and fresh before you buy it.', 'Ananya', 'Empathy map: Think / Fear · Ideas I46–I50, I52, I53'],
+    F7: ['All-in Price + Price Lock', 'NEW', 'Pain #6 "The price I clicked isn\'t the price I pay" (15)', 'The price you clicked is the price you pay, and it stays put.', 'Rakesh', 'Empathy map: Say / Do · Journey low point: Checkout · Ideas I55–I61'],
+    F8: ['Honest Reviews', 'NEW', 'Pain #7 "The 4.5★ reviews lie" (12)', 'You can tell what was filtered out and why.', 'Priya, Ananya', 'Empathy map: See / Hear · Ideas I63–I65, I68, I69'],
+    F9: ['Good Shopper Score', 'NEW', 'Pains #1 and #3, hidden pain "being treated as a suspect"', 'Keeping what you buy earns perks; returning is never punished.', 'Priya, Ananya, Rakesh', 'Six Thinking Hats (Green) · Ideas I71, I72'],
+    F10: ['Simple Mode', 'NEW EXT.', 'Second tier: built for metro English speakers', 'Large text, no timers, fewer banners, Hindi labels.', 'Rakesh', 'Co-creation · Ideas I73, I74'],
+    F11: ['Notification budget', 'NEW EXT.', 'Second tier: notification spam', 'You decide how many offers reach you.', 'All', 'Idea I75'],
+    X1: ['Shop the Look', 'STANDARD', 'Second tier: "I can\'t find the Instagram look"', 'A standard feature, kept in the background.', 'Priya', 'Cut by the novelty filter'],
+    X2: ['Ask family for a second opinion', 'DEMO AID', 'New shoppers hand the phone to family (empathy map)', 'Optional.', 'Rakesh', 'Co-creation'],
     X3: ['Before / after', 'DEMO AID', 'Makes the redesign visible in class', 'Not a product feature.', 'All', 'Tool 1 Visualization']
   };
-  const dt = (f) => { const l = LENS[f]; return `<div class="dt"><span class="dt-id">${f}</span><span class="dt-nov ${l[1] === 'EXISTS ON OTHER APPS' || l[1] === 'DEMO AID' ? 'par' : ''}">${l[1]}</span> <b>${l[0]}</b> · <b>Solves:</b> ${l[2]} · <b>vs Myntra / Nykaa:</b> ${l[3]} · <b>Persona:</b> ${l[4]} · <b>From:</b> ${l[5]}</div>`; };
+  const dt = (f) => { const l = LENS[f]; return `<div class="dt"><span class="dt-id">${f}</span><span class="dt-nov ${l[1] === 'STANDARD' || l[1] === 'DEMO AID' ? 'par' : ''}">${l[1]}</span> <b>${l[0]}</b> · <b>Solves:</b> ${l[2]} · <b>Feels like:</b> ${l[3]} · <b>Persona:</b> ${l[4]} · <b>From:</b> ${l[5]}</div>`; };
 
   /* ---------- Hindi labels (F13) ---------- */
   const HI = {
@@ -319,7 +319,7 @@
     return d >= 0 ? txt + ' left' : txt + ' late';
   }
   setInterval(() => { $$('[data-clock]').forEach((el) => { const ms = +el.dataset.clock; el.textContent = clockText(ms); el.classList.toggle('late', ms < Date.now()); }); }, 1000);
-  const badgeNew = (txt) => `<span class="newchip">${txt || 'NEW · not on Myntra or Nykaa'}</span>`;
+  const badgeNew = (txt) => `<span class="newchip">${txt || 'NEW'}</span>`;
 
   /* ---------- product card ---------- */
   function card(p, opts = {}) {
@@ -403,8 +403,8 @@
     return `
     <section class="mk-hero">
       <div class="mk-hero-txt"><span class="eyebrow">Hi ${esc(U.short)}${U.label && G.who !== 'guest' ? ' · ' + esc(U.label) : ''}</span>
-        <h2>Myntra and Nykaa made shopping inspiring.<br><em>Neither made it safe.</em></h2>
-        <p>Today the shopper carries all the risk: a wrong size or shade, a fake or empty box, a hidden fee, a rejected return. Mykaa moves that risk to the platform, with 9 promises neither app makes today.</p>
+        <h2>You choose the style.<br><em>We carry the risk.</em></h2>
+        <p>Today the shopper carries all the risk: a wrong size or shade, a fake or empty box, a hidden fee, a rejected return. Mykaa moves that risk to us, with 9 promises you can see working on every page.</p>
         <div class="row"><a class="btn primary" href="#/promises">See all 9 promises</a><a class="btn ghost-l" href="#/c/women">Start shopping</a></div></div>
       <div class="mk-hero-stats">
         <div><b>₹0</b><span>added at checkout, ever</span></div>
@@ -423,31 +423,31 @@
     <div class="sec-title">Real price drops <a href="#/c/all?sort=disc">View all</a></div>
     <p class="muted" style="margin-top:-8px">Only items at their lowest price in 30 days. No countdown timers, no fake "only 2 left".</p>
     ${grid(P.filter((p) => p.price <= Math.min(...p.priceHistory) && p.disc >= 20).slice(0, 10))}
-    <div class="sec-title quiet">Shop the Look <span class="parchip">Exists on other apps</span></div>
+    <div class="sec-title quiet">Shop the Look</div>
     <div class="looks quiet-row">${looks}</div>
     ${dt('X1')}`;
   };
 
-  /* ---------- all promises, compared with Myntra and Nykaa ---------- */
+  /* ---------- all promises: the pain and what the shopper gets ---------- */
   V.promises = () => {
     const rows = [
-      ['F1', 'Return rejected after pickup, money held', 'Instant refund in some pin codes; warehouse can still reject', 'Refund after it reaches the warehouse', 'Courier photographs it at your door. Accepted there is final, refund at once. Declined? One-tap appeal, a human decides in 24 h.'],
-      ['F2', 'Bot loops, ticket closed without a fix', 'AI bot, routes "complex" cases', 'Phone line, "revert in 24 hours"', 'Every money issue gets a named owner, a live countdown and ₹25 a day if late. Only you can close it.'],
-      ['F3', 'Size is a gamble', 'Black-box size suggestion', 'No live fit tool', 'Your size in every brand, a fit score, and the return rate of each size with its top reason.'],
-      ['F4', 'Wrong shade is a sunk cost', 'Virtual try-on', 'Virtual try-on, Skin Scan', 'Your shade mapped across brands, and a wrong shade can be returned even after one swatch.'],
-      ['F5', 'Empty box, wrong item, "prove it"', 'Open-box delivery, but accepting it waives claims', 'Replacement within 15 days', 'Packing photo, sealed weight and packer ID before delivery. Mismatch plus a short video means instant replacement.'],
-      ['F6', 'Fake or expired beauty', 'Not found', '"100% authentic" claim, expiry on some pages (one already past)', 'Batch, manufacture date, guaranteed months left, source chain and a unit code. "Doubt it?" accepts opened products and refunds while the lab tests.'],
-      ['F7', 'Fees appear at checkout', 'Platform, small-order and COD fees', 'Delivery fee checked at checkout', 'The listing price includes every fee and never changes up to payment. Bag price held for 24 h; if it drops within 7 days, the difference is refunded.'],
-      ['F8', 'Reviews feel fake or filtered', 'Not verified', 'Full star split', 'Moderation ledger (how many removed and why, never for being negative), people-like-me filter, returns-rate badge.'],
-      ['F9', 'Punished for returning', 'Fees and lost benefits for frequent returners', 'Not found', 'A Good Shopper Score that rewards keeping, with rules shown. A return caused by us never counts.']
+      ['F1', 'Return rejected after pickup, money held', 'Courier photographs it at your door. Accepted there is final, refund at once. Declined? One-tap appeal, a human decides in 24 h.'],
+      ['F2', 'Bot loops, ticket closed without a fix', 'Every money issue gets a named owner, a live countdown and ₹25 a day if late. Only you can close it.'],
+      ['F3', 'Size is a gamble', 'Your size in every brand, a fit score, and the return rate of each size with its top reason.'],
+      ['F4', 'Wrong shade is a sunk cost', 'Your shade mapped across brands, and a wrong shade can be returned even after one swatch.'],
+      ['F5', 'Empty box, wrong item, "prove it"', 'Packing photo, sealed weight and packer ID before delivery. Mismatch plus a short video means instant replacement.'],
+      ['F6', 'Fake or expired beauty', 'Batch, manufacture date, guaranteed months left, source chain and a unit code. "Doubt it?" accepts opened products and refunds while the lab tests.'],
+      ['F7', 'Fees appear at checkout', 'The listing price includes every fee and never changes up to payment. Bag price held for 24 h; if it drops within 7 days, the difference is refunded.'],
+      ['F8', 'Reviews feel fake or filtered', 'Moderation ledger (how many held back and why, never for being negative), people-like-me filter, returns-rate badge.'],
+      ['F9', 'Punished for returning', 'A Good Shopper Score that rewards keeping, with rules shown. A return caused by us never counts.']
     ];
-    return `<h2>The 9 Mykaa promises</h2><p class="lead-line">“Myntra and Nykaa made shopping inspiring; neither made it safe.”</p><p class="muted">Concept K5, Mykaa Risk Shift: the platform carries the risk, not the shopper. Each promise answers one of the 7 "hair-on-fire" pains from our research, and none is on Myntra or Nykaa today (checked against their live policies and product pages, late 2026).</p>
+    return `<h2>The 9 Mykaa promises</h2><p class="lead-line">“You choose the style. We carry the risk.”</p><p class="muted">Concept K5, Mykaa Risk Shift: the platform carries the risk, not the shopper. Each promise answers one of the 7 "hair-on-fire" pains from our research.</p>
     <div class="pgrid">${PROMISES.map(promiseCard).join('')}</div>
-    <div class="sec-title">How they compare</div>
-    <div class="scroll-x"><table class="cmpt gap"><tr><th>#</th><th>Shopper pain</th><th>Myntra today</th><th>Nykaa today</th><th class="mk">Mykaa</th></tr>
-    ${rows.map((r) => `<tr><th>${r[0]}</th><td><b>${r[1]}</b></td><td class="no">${r[2]}</td><td class="no">${r[3]}</td><td class="mk">${r[4]}</td></tr>`).join('')}</table></div>
-    <p class="muted small">Sources: 01-research/05-competitor-feature-gap.md. Already on other apps, so never claimed as ours: virtual try-on, a size recommendation on its own, instant refund at pickup, Shop the Look and visual search, AI stylists, Skin Scan, 30-minute delivery, open-box delivery, verified-buyer badges and the star split.</p>`;
+    <div class="sec-title">The pain, and what you get instead</div>
+    <div class="scroll-x"><table class="cmpt gap"><tr><th>#</th><th>Shopper pain</th><th class="mk">With Mykaa</th></tr>
+    ${rows.map((r) => `<tr><th>${r[0]}</th><td><b>${r[1]}</b></td><td class="mk">${r[2]}</td></tr>`).join('')}</table></div>`;
   };
+
 
   // listing
   let F = {};
@@ -576,7 +576,7 @@
         ${sizeBlock}
         <div class="cta-row"><button class="btn primary" data-act="add" data-id="${p.id}">👜 ${t('Add to bag')}</button><button class="btn" data-act="wish" data-id="${p.id}">${S.wish.includes(p.id) ? '♥ Wishlisted' : '♡ ' + t('Wishlist')}</button></div>
         ${fresh}
-        <div class="box quietbox"><div class="row between"><h4 class="top0">${t('Delivery')}</h4><span class="parchip">Exists on other apps</span></div>
+        <div class="box quietbox"><div class="row between"><h4 class="top0">${t('Delivery')}</h4></div>
           <div class="row pin"><input id="pin" value="${esc(S.pin)}" maxlength="6" inputmode="numeric" aria-label="Pincode"><button class="btn sm" data-act="pin">Check</button></div>
           <div class="promise">📦 ${t('Arrives by')} <b>${fmtDate(days)}</b>. Late? It goes on your Refund Clock at ₹25 a day.</div>
           <ul class="small">
@@ -853,11 +853,11 @@
       ['#6', 'The price I clicked isn\'t the price I pay', `Listing ₹${(p.price - 120).toLocaleString('en-IN')}, then +₹29 platform, +₹39 packaging, +₹79 delivery, pre-ticked ₹10 donation.`, `Price Lock: ${inr(p.price)} on the listing is the total. Higher at checkout? The gap is refunded.`, 'bag'],
       ['#7', 'The 4.5★ reviews lie', 'Top reviews only. No way to know what was removed.', 'Honest Reviews: how many removed and why (never for being negative), people-like-me filter, return rate.', 'p/1002']
     ];
-    return `<h2>Before and after</h2><p class="muted">Our research ranked 7 "hair-on-fire" pains. Here is what each one looks like on a typical app today, and on Mykaa.</p>${dt('X3')}
-    <div class="ba7">${pains.map((x) => `<div class="ba-row"><div class="ba-pain"><span class="rank">${x[0]}</span>“${esc(x[1])}”</div><div class="ba-before"><small>Typical app today</small>${x[2]}</div><div class="ba-after"><small>Mykaa</small>${x[3]} <a href="#/${x[4]}">See it →</a></div></div>`).join('')}</div>
+    return `<h2>Before and after</h2><p class="muted">Our research ranked 7 "hair-on-fire" pains. Here is what each one feels like today, and on Mykaa.</p>${dt('X3')}
+    <div class="ba7">${pains.map((x) => `<div class="ba-row"><div class="ba-pain"><span class="rank">${x[0]}</span>“${esc(x[1])}”</div><div class="ba-before"><small>The pain today</small>${x[2]}</div><div class="ba-after"><small>Mykaa</small>${x[3]} <a href="#/${x[4]}">See it →</a></div></div>`).join('')}</div>
     <div class="sec-title">The same product page</div>
     <div class="ba">
-      <div class="bcol before"><div class="bhead">Typical app today</div>
+      <div class="bcol before"><div class="bhead">Without these promises</div>
         <div class="bart">${productArt(p)}<span class="timer">⏰ Deal ends in 04:59</span></div>
         <b>${esc(p.brand)}</b> <span class="muted">${esc(p.name)}</span>
         <div class="price"><b>${inr(p.price - 120)}</b><s>${inr(p.mrp + 600)}</s><span class="off">(70% OFF*)</span></div>
@@ -1174,7 +1174,7 @@
   const setDt = (v) => { dtOn = v; dtT.checked = v; dtT2.classList.toggle('on', v); document.body.classList.toggle('show-dt', v); try { localStorage.setItem('mykaa-dt', v ? '1' : '0'); } catch (e) {} };
   setDt(dtOn);
   dtT.addEventListener('change', () => setDt(dtT.checked));
-  dtT2.addEventListener('click', () => { setDt(!dtOn); toast(dtOn ? 'Design thinking lens on: each tag shows the pain, the Myntra / Nykaa check and the DT source' : 'Design thinking lens off'); });
+  dtT2.addEventListener('click', () => { setDt(!dtOn); toast(dtOn ? 'Design thinking lens on: each tag shows the pain, what the shopper feels and the DT source' : 'Design thinking lens off'); });
   cur = fromHash();
   async function boot() {
     const st = $('#backendState');

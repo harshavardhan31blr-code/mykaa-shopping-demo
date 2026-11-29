@@ -161,13 +161,13 @@
   const users = {
     priya: {
       key: 'priya', name: 'Priya Sharma', short: 'Priya', age: 22, city: 'Bengaluru', pin: '560034', phone: '98XXXXXX14', label: 'Trend Chaser',
-      lens: 'Myntra lens', trusted: true, trust: { keepRate: 82, accountYears: 3, orders: 46 }, prefersCod: false,
+      lens: 'Fashion lens', trusted: true, trust: { keepRate: 82, accountYears: 3, orders: 46 }, prefersCod: false,
       profile: { height: 160, weight: '', usualSize: 'M', brandSizes: 'M in Kaia Studio, M in Tavi', body: 'Pear', shoe: 'UK 5', skinDepth: 45, undertone: 'warm', skinType: 'Oily' },
       address: { label: 'Home', line: '14, 6th Main, Koramangala 4th Block', city: 'Bengaluru' }
     },
     ananya: {
       key: 'ananya', name: 'Ananya Kulkarni', short: 'Ananya', age: 27, city: 'Pune', pin: '411014', phone: '97XXXXXX03', label: 'Beauty Researcher',
-      lens: 'Nykaa lens', trusted: true, trust: { keepRate: 91, accountYears: 5, orders: 71 }, prefersCod: false,
+      lens: 'Beauty lens', trusted: true, trust: { keepRate: 91, accountYears: 5, orders: 71 }, prefersCod: false,
       profile: { height: 165, weight: '', usualSize: 'S', brandSizes: 'S in Noor & Co, S in Aaravi', body: 'Hourglass', shoe: 'UK 6', skinDepth: 55, undertone: 'neutral', skinType: 'Combination' },
       address: { label: 'Home', line: 'B-702, Sai Heights, Viman Nagar', city: 'Pune' }
     },
