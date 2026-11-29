@@ -36,6 +36,12 @@ Top bar: **Before / after**, **Simple mode**, **हिंदी**, **Design thin
 
 Standard features (Shop the Look, delivery date, size chart) are kept, quietly, in the background.
 
+## A different home page for each shopper
+- **Priya** (fashion): "Your size is sorted", dresses and co-ords that fit her, saved Reels, accessories to finish the look.
+- **Ananya** (beauty): her shade across brands, skincare for her skin type with the freshest batches first, buy again.
+- **Rakesh** (careful, pays on delivery): "The price you see is the price you pay", under ₹999 all-in, his size, Simple mode and Hindi buttons, money owed to him.
+- **Guest**: all 9 promises, popular products and a prompt to set up the Fit & Shade Passport.
+
 ## Backend (Supabase)
 - Tables: products, reviews, looks, coupons, personas, cart_items, wishlist, orders, order_items, returns, support_tickets, events.
 - Server functions (prices and totals are computed on the server, so the bag total is exactly what is charged): `quote_cart`, `place_order`, `request_return`, `advance_return`, `request_callback`, `open_case`, `advance_case`, `resolve_case`, `update_persona`, `reset_demo`, `bootstrap_catalog`.

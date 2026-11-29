@@ -396,36 +396,86 @@
   ];
   const promiseCard = (x) => `<a class="pcard" href="#/${x[5]}"><span class="pc-ico">${x[1]}</span><span class="pc-body"><span class="pc-pain">“${esc(x[4])}”</span><b>${x[2]}</b><span class="pc-txt">${esc(x[3])}</span></span><span class="pc-go">See it →</span></a>`;
   V.home = () => {
-    const recs = P.filter((p) => whyFor(p)).sort((a, b) => b.rating - a.rating).slice(0, 10);
+    const sc = shopperScore(U), who = G.who;
+    const pick = (ids) => ids.map((id) => PROMISES.find((x) => x[0] === id));
     const tile = (id, name, pid) => `<a class="tile" href="#/c/${id}">${productArt(byId[pid])}<div>${t(name)}</div></a>`;
+    const TILES = { women: ['Women', 1002], men: ['Men', 1021], beauty: ['Beauty', 1056], footwear: ['Footwear', 1031], accessories: ['Accessories', 1036] };
+    const tiles = (order) => `<div class="tiles">${order.map((k) => tile(k, TILES[k][0], TILES[k][1])).join('')}</div>`;
     const looks = D.looks.map((l) => `<a class="look" href="#/look/${l.id}"><div class="look-art">${l.items.slice(0, 3).map((i) => productArt(byId[i])).join('')}</div><b>${esc(l.title)}</b><small>${esc(l.handle)} · Reel</small></a>`).join('');
-    const sc = shopperScore(U);
-    return `
-    <section class="mk-hero">
-      <div class="mk-hero-txt"><span class="eyebrow">Hi ${esc(U.short)}${U.label && G.who !== 'guest' ? ' · ' + esc(U.label) : ''}</span>
-        <h2>You choose the style.<br><em>We carry the risk.</em></h2>
-        <p>Today the shopper carries all the risk: a wrong size or shade, a fake or empty box, a hidden fee, a rejected return. Mykaa moves that risk to us, with 9 promises you can see working on every page.</p>
-        <div class="row"><a class="btn primary" href="#/promises">See all 9 promises</a><a class="btn ghost-l" href="#/c/women">Start shopping</a></div></div>
-      <div class="mk-hero-stats">
-        <div><b>₹0</b><span>added at checkout, ever</span></div>
-        <div><b>Final at the door</b><span>no warehouse can reject your return later</span></div>
-        <div><b>₹25/day</b><span>paid to you when we are late</span></div>
-        ${sc ? `<div><b>${sc.score}%</b><span>your Good Shopper Score (${sc.tier})</span></div>` : '<div><b>30 sec</b><span>to set up your Fit Passport</span></div>'}
-      </div>
-    </section>
-    ${G.who === 'guest' ? `<div class="box onboard"><div><b>Set up your Fit & Shade Passport in 30 seconds</b><div class="muted">So every product shows the size and shade that will work on you, in every brand.</div></div><button class="btn primary" data-act="onboard">Start</button></div>` : ''}
-    <div class="sec-title">The Mykaa promises ${badgeNew()}</div>
-    <div class="pgrid">${PROMISES.map(promiseCard).join('')}</div>
-    <div class="sec-title">${t('Picked for you')} <a href="#/c/all">View all</a></div>
-    ${grid(recs.length ? recs : P.slice(0, 10), { why: true })}
-    <div class="sec-title">${t('Shop by category')}</div>
-    <div class="tiles">${tile('women', 'Women', 1002)}${tile('men', 'Men', 1021)}${tile('beauty', 'Beauty', 1056)}${tile('footwear', 'Footwear', 1031)}${tile('accessories', 'Accessories', 1036)}</div>
-    <div class="sec-title">Real price drops <a href="#/c/all?sort=disc">View all</a></div>
-    <p class="muted" style="margin-top:-8px">Only items at their lowest price in 30 days. No countdown timers, no fake "only 2 left".</p>
-    ${grid(P.filter((p) => p.price <= Math.min(...p.priceHistory) && p.disc >= 20).slice(0, 10))}
-    <div class="sec-title quiet">Shop the Look</div>
-    <div class="looks quiet-row">${looks}</div>
-    ${dt('X1')}`;
+    const rail = (title, items, link, opts) => items.length ? `<div class="sec-title">${title}${link ? ` <a href="${link}">View all</a>` : ''}</div>${grid(items.slice(0, 10), opts || { why: true })}` : '';
+    const fitScore = (p) => { const f = fitInfo(p); return f && f.best.inStock ? f.best.score : 0; };
+    const shadeScore = (p) => { const s = shadeInfo(p); return s ? s.best.score : 0; };
+    const owed = S.cases.filter((c) => !c.resolved).reduce((s, c) => s + lateOwed(c), 0);
+    const openCases = S.cases.filter((c) => !c.resolved);
+    const caseStrip = openCases.length ? `<a class="mystrip" href="#/orders"><span class="ms-ico">⏱️</span><span><b>${openCases.length} open case${openCases.length > 1 ? 's' : ''} on your Refund Clock</b><small>${openCases.slice(0, 2).map((c) => esc(c.status)).join(' · ')}</small></span>${owed ? `<span class="ms-amt">₹${owed} owed to you</span>` : '<span class="ms-go">Track →</span>'}</a>` : '';
+    const stat = (b, s) => `<div><b>${b}</b><span>${s}</span></div>`;
+    const hero = (cls, eyebrow, h, p, ctas, stats) => `<section class="mk-hero ${cls}"><div class="mk-hero-txt"><span class="eyebrow">${eyebrow}</span><h2>${h}</h2><p>${p}</p><div class="row">${ctas}</div></div><div class="mk-hero-stats">${stats}</div></section>`;
+    const promisesRow = (ids, title) => `<div class="sec-title">${title}</div><div class="pgrid">${pick(ids).map(promiseCard).join('')}</div>`;
+    const scoreStat = sc ? stat(`${sc.score}%`, `Good Shopper Score · ${sc.tier}`) : '';
+
+    if (who === 'priya') {
+      const fp = fitPassport(), brands = fp ? fp.rows.length : 0;
+      const fits = P.filter((p) => p.cat === 'women' && fitScore(p) >= 85).sort((a, b) => fitScore(b) - fitScore(a));
+      const trend = P.filter((p) => (p.sub === 'Co-ords' || p.sub === 'Dresses')).sort((a, b) => (b.isNew - a.isNew) || b.popularity - a.popularity);
+      const finish = P.filter((p) => p.sub === 'Heels & Flats' || p.sub === 'Handbags' || p.sub === 'Jewellery').sort((a, b) => b.popularity - a.popularity);
+      return hero('priya', `Hi Priya · ${esc(U.city)}`, `Your size is sorted.<br><em>Go chase the trend.</em>`,
+        `${esc(S.profile ? S.profile.usualSize : 'M')} in Tavi, Kaia Studio and ${Math.max(0, brands - 2)} more brands. Every dress and co-ord below shows the size that fits you and how often it comes back.`,
+        `<a class="btn primary" href="#/c/women">Shop in my size</a><a class="btn ghost-l" href="#/profile">My Fit Passport</a>`,
+        stat(esc(S.profile ? S.profile.usualSize : 'M'), `your size in ${brands} brands`) + stat(`${fits.length ? fitScore(fits[0]) : 90}%`, 'best fit score today') + stat('Free', 'exchange if our size is wrong') + scoreStat)
+        + caseStrip
+        + rail(`Fits you, ${esc(S.profile ? S.profile.usualSize : 'M')} ✓`, fits, '#/c/women')
+        + `<div class="sec-title">From the Reels you saved</div><div class="looks">${looks}</div>${dt('X1')}`
+        + rail('Trending co-ords and dresses', trend, '#/c/women')
+        + promisesRow(['F3', 'F8', 'F7', 'F1'], 'Shop without the size gamble')
+        + rail('Finish the look', finish, '#/c/accessories')
+        + `<div class="sec-title">${t('Shop by category')}</div>${tiles(['women', 'footwear', 'accessories', 'beauty', 'men'])}`;
+    }
+
+    if (who === 'ananya') {
+      const pr = S.profile || {}, base = P.find((p) => p.id === 1047), sh = base ? shadeInfo(base) : null;
+      const matched = P.filter((p) => p.sizeKind === 'shade' && shadeScore(p) >= 80).sort((a, b) => shadeScore(b) - shadeScore(a));
+      const months = (p) => p.expiry ? Math.round((new Date(p.expiry) - TODAY) / (30.4 * 864e5)) : 0;
+      const skin = P.filter((p) => p.sizeKind === 'skin').sort((a, b) => months(b) - months(a));
+      const bought = []; S.orders.forEach((o) => o.items.forEach((it) => { const p = byId[it.id]; if (p && p.cat === 'beauty' && !bought.includes(p)) bought.push(p); }));
+      return hero('ananya', `Hi Ananya · ${esc(pr.skinType || 'Combination')} skin · ${esc(pr.undertone || 'neutral')} undertone`, `${sh ? esc(sh.best.size) : 'Your shade'},<br><em>in every brand.</em>`,
+        'Foundations, concealers and lipsticks matched to your skin, from batches with at least 12 months left on the unit you get.',
+        `<a class="btn primary" href="#/c/beauty">Shop my shades</a><a class="btn ghost-l" href="#/profile">My Shade Passport</a>`,
+        stat(`${matched.length}`, 'products in your shade') + stat('12+ months', 'shelf life on every unit') + stat('1 swatch', 'and a wrong shade still goes back') + scoreStat)
+        + caseStrip
+        + rail('Matched to your shade', matched, '#/c/beauty')
+        + rail(`For ${esc((pr.skinType || 'combination').toLowerCase())} skin · freshest batches first`, skin, '#/c/beauty')
+        + promisesRow(['F4', 'F6', 'F5', 'F2'], 'Beauty you can trust')
+        + rail('Buy again', bought, '#/orders')
+        + `<div class="sec-title">${t('Shop by category')}</div>${tiles(['beauty', 'women', 'accessories', 'footwear', 'men'])}`;
+    }
+
+    if (who === 'rakesh') {
+      const under = P.filter((p) => (p.cat === 'men' || p.sub === 'Sneakers' || p.sub === 'Watches') && p.price <= 999).sort((a, b) => a.price - b.price);
+      const inSize = P.filter((p) => p.cat === 'men' && fitScore(p) >= 80).sort((a, b) => b.rating - a.rating);
+      const kept = P.filter((p) => (p.cat === 'men' || p.sub === 'Sneakers') && p.codAvailable).sort((a, b) => b.keepRate - a.keepRate);
+      return hero('rakesh', 'Namaste Rakesh · Indore', `The price you see<br><em>is the price you pay.</em>`,
+        'Pay on delivery with no extra fee. Your return is decided at your door. If anything goes wrong, a named person calls you back.',
+        `<a class="btn primary" href="#/c/men">Shop men</a><button class="btn ghost-l" data-act="simple">${G.simple ? '✓ Simple mode on' : 'Turn on Simple mode'}</button><button class="btn ghost-l" data-act="lang">${G.lang === 'hi' ? 'English' : 'हिंदी में देखें'}</button>`,
+        stat('₹0', 'cash on delivery fee') + stat(owed ? `₹${owed}` : '₹25/day', owed ? 'owed to you for our delay' : 'to you if we are late') + stat('At your door', 'return decided with photos') + scoreStat)
+        + caseStrip
+        + rail('Under ₹999, all-in', under, '#/c/men?sort=price')
+        + rail(`Shirts and tees in your size, ${esc(S.profile ? S.profile.usualSize : 'L')}`, inSize, '#/c/men')
+        + promisesRow(['F7', 'F1', 'F2', 'F9'], 'No surprises')
+        + rail('Most kept by buyers · pay on delivery', kept, '#/c/men')
+        + `<div class="sec-title">${t('Shop by category')}</div>${tiles(['men', 'footwear', 'accessories', 'beauty', 'women'])}`;
+    }
+
+    // Guest
+    const popular = P.slice().sort((a, b) => b.popularity - a.popularity);
+    return hero('guest', 'Welcome to Mykaa', `You choose the style.<br><em>We carry the risk.</em>`,
+      'Returns decided at your door. A named person if anything goes wrong. The price on the card is the price you pay.',
+      `<button class="btn primary" data-act="onboard">Set up my Fit & Shade Passport</button><a class="btn ghost-l" href="#/promises">See all 9 promises</a>`,
+      stat('₹0', 'added at checkout, ever') + stat('Final at the door', 'no warehouse can reject your return later') + stat('₹25/day', 'paid to you when we are late') + stat('30 sec', 'to set up your Fit Passport'))
+      + `<div class="sec-title">The Mykaa promises ${badgeNew()}</div><div class="pgrid">${PROMISES.map(promiseCard).join('')}</div>`
+      + rail('Popular right now', popular, '#/c/all', {})
+      + `<div class="sec-title">${t('Shop by category')}</div>${tiles(['women', 'men', 'beauty', 'footwear', 'accessories'])}`
+      + rail('Real price drops', P.filter((p) => p.price <= Math.min(...p.priceHistory) && p.disc >= 20), '#/c/all?sort=disc', {})
+      + `<div class="sec-title quiet">Shop the Look</div><div class="looks quiet-row">${looks}</div>${dt('X1')}`;
   };
 
   /* ---------- all promises: the pain and what the shopper gets ---------- */
@@ -441,7 +491,7 @@
       ['F8', 'Reviews feel fake or filtered', 'Moderation ledger (how many held back and why, never for being negative), people-like-me filter, returns-rate badge.'],
       ['F9', 'Punished for returning', 'A Good Shopper Score that rewards keeping, with rules shown. A return caused by us never counts.']
     ];
-    return `<h2>The 9 Mykaa promises</h2><p class="lead-line">“You choose the style. We carry the risk.”</p><p class="muted">Concept K5, Mykaa Risk Shift: the platform carries the risk, not the shopper. Each promise answers one of the 7 "hair-on-fire" pains from our research.</p>
+    return `<h2>The 9 Mykaa promises</h2><p class="lead-line">“You choose the style. We carry the risk.”</p><p class="muted">Nine promises. Each one takes a risk off you.</p>
     <div class="pgrid">${PROMISES.map(promiseCard).join('')}</div>
     <div class="sec-title">The pain, and what you get instead</div>
     <div class="scroll-x"><table class="cmpt gap"><tr><th>#</th><th>Shopper pain</th><th class="mk">With Mykaa</th></tr>
@@ -708,7 +758,7 @@
       <div class="track">${steps.map((s, i) => `<div class="st ${i < r.step ? 'done' : ''} ${i === r.step - 1 ? 'now' : ''} ${i === 2 && declined ? 'bad' : ''}"><i></i>${s}${r.times[i] ? `<em>${fmtIso(r.times[i])}</em>` : ''}</div>`).join('')}</div>
       ${verdict}
       <div class="muted small">Reason: ${esc(r.reason)}${r.guarantee ? ' · 🛡️ Fit Guarantee exchange' : ''}</div>
-      ${r.step === 2 ? `<button class="btn sm ghost-dark" data-act="advance" data-o="${o.id}" data-k="${k}">▶ Demo: courier arrives at the door</button>` : !done && !declined ? `<button class="btn sm ghost-dark" data-act="advance" data-o="${o.id}" data-k="${k}">▶ Demo: complete</button>` : ''}</div>`;
+      ${r.step === 2 ? `<button class="btn sm ghost-dark" data-act="advance" data-o="${o.id}" data-k="${k}">▶ Courier arrives at the door</button>` : !done && !declined ? `<button class="btn sm ghost-dark" data-act="advance" data-o="${o.id}" data-k="${k}">▶ Complete</button>` : ''}</div>`;
   }
   function caseRow(c) {
     const p = c.item ? byId[c.item] : null, late = lateDays(c), owed = lateOwed(c);
@@ -721,7 +771,7 @@
         ${c.kind === 'callback' ? '' : (() => { const lvl = closed ? 0 : late >= 2 ? 3 : late >= 1 ? 2 : 1; return `<div class="ladder">${[esc(c.agent) + ' (owner)', 'Rohit (supervisor)', 'Grievance officer'].map((x, i) => `<span class="${i + 1 === lvl ? 'on' : i + 1 < lvl ? 'past' : ''}">${x}</span>`).join('<i>→</i>')}</div>`; })()}</div>
       <div class="ck-r">${closed ? `<span class="ck-time done">Closed by you</span>` : `<span class="ck-small">Promised by ${new Date(c.promised).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</span><span class="ck-time" data-clock="${c.promised}">${clockText(c.promised)}</span>`}
         ${owed ? `<span class="ck-pay">₹${owed} ${closed ? 'paid to you for the delay' : `owed to you so far (${late} day${late > 1 ? 's' : ''} late)`}</span>` : c.kind === 'callback' ? '' : '<span class="ck-small">₹25 a day to you if we miss this</span>'}
-        ${closed ? '' : `<div class="row"><button class="btn sm" data-act="case-resolve" data-c="${c.id}">✓ It's fixed, close it</button><button class="btn sm ghost-dark" data-act="case-advance" data-c="${c.id}">▶ Demo: next step</button></div>`}</div></div>`;
+        ${closed ? '' : `<div class="row"><button class="btn sm" data-act="case-resolve" data-c="${c.id}">✓ It's fixed, close it</button><button class="btn sm ghost-dark" data-act="case-advance" data-c="${c.id}">▶ Next step</button></div>`}</div></div>`;
   }
   function packHtml(o) {
     if (o.stage < 1) return '';
@@ -853,7 +903,7 @@
       ['#6', 'The price I clicked isn\'t the price I pay', `Listing ₹${(p.price - 120).toLocaleString('en-IN')}, then +₹29 platform, +₹39 packaging, +₹79 delivery, pre-ticked ₹10 donation.`, `Price Lock: ${inr(p.price)} on the listing is the total. Higher at checkout? The gap is refunded.`, 'bag'],
       ['#7', 'The 4.5★ reviews lie', 'Top reviews only. No way to know what was removed.', 'Honest Reviews: how many removed and why (never for being negative), people-like-me filter, return rate.', 'p/1002']
     ];
-    return `<h2>Before and after</h2><p class="muted">Our research ranked 7 "hair-on-fire" pains. Here is what each one feels like today, and on Mykaa.</p>${dt('X3')}
+    return `<h2>Before and after</h2><p class="muted">Seven things that go wrong when you shop online, and what Mykaa does instead.</p>${dt('X3')}
     <div class="ba7">${pains.map((x) => `<div class="ba-row"><div class="ba-pain"><span class="rank">${x[0]}</span>“${esc(x[1])}”</div><div class="ba-before"><small>The pain today</small>${x[2]}</div><div class="ba-after"><small>Mykaa</small>${x[3]} <a href="#/${x[4]}">See it →</a></div></div>`).join('')}</div>
     <div class="sec-title">The same product page</div>
     <div class="ba">
@@ -1062,7 +1112,7 @@
         modal(`<h3>📦 Parcel does not match?</h3><p class="small top0">It was sealed at <b>${pk.grams} g</b> with seal <b>${pk.seal}</b> by ${pk.packer}. Record a short unboxing video and we ship a replacement now. No pickup, no questions.</p>
           <label class="upload">🎥 Add your unboxing video<input type="file" accept="video/*" id="unboxVid"></label>
           <div class="row right mt12"><button class="btn" data-close>Cancel</button><button class="btn primary" data-act="mismatch-go" data-o="${o.id}">Send and get a replacement</button></div>
-          <p class="muted small">Demo: you can send without a file.</p>`);
+          <p class="muted small">The video is optional.</p>`);
         break;
       }
       case 'mismatch-go': {
@@ -1102,7 +1152,7 @@
           <div class="row right mt12"><button class="btn" data-close>Cancel</button><button class="btn primary" data-act="quiz-go">Show my undertone</button></div>`); break;
       case 'quiz-go': { const v = [0, 1, 2].map((i) => { const c = $('#uq' + i + ' .chip.on'); return c ? +c.dataset.v : 2; }); const score = v.filter((x) => x === 0).length - v.filter((x) => x === 1).length; const und = score > 0 ? 'warm' : score < 0 ? 'cool' : 'neutral'; S.profile.undertone = und; save(); closeModal(); rerender(); toast(`Your undertone looks ${und}. Shade matches updated.`); break; }
       case 'budget': S.notify.perWeek = +el.dataset.n; S.notify.offers = S.notify.perWeek > 0; save(); rerender(); toast(S.notify.perWeek ? `At most ${S.notify.perWeek} offers a week` : 'No offers. Only your order updates.'); break;
-      case 'call-owner': { const c = S.cases.find((x) => x.id === el.dataset.c); toast(`Calling ${c.agent} directly (demo). No menu, no bot.`); break; }
+      case 'call-owner': { const c = S.cases.find((x) => x.id === el.dataset.c); toast(`Calling ${c.agent} directly. No menu, no bot.`); break; }
       case 'callback': {
         const o = S.orders.find((x) => x.id === el.dataset.o), sc = shopperScore(U), mins = sc && sc.tier === 'Gold' ? 2 : 10;
         if (ONLINE) { API.rpc('request_callback', { p_order: o.id }).then((tk) => loadUser(G.who).then(() => { rerender(); toast(`${tk.agent} will call you by ${new Date(tk.call_by).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}`); })).catch((err) => toast(err.message)); break; }
