@@ -301,3 +301,5 @@ body.simple .mk-hero-stats,body.simple .quiet-row{display:none}
 .mystrip small{display:block;color:#666;margin-top:2px}.mystrip>span:nth-child(2){flex:1;min-width:0}.ms-ico{font-size:22px}
 .ms-amt{background:#0f8a5f;color:#fff;font-weight:700;padding:6px 10px;border-radius:999px;white-space:nowrap}.ms-go{color:#c8102e;font-weight:600;white-space:nowrap}
 @media (max-width:640px){.mystrip{flex-wrap:wrap}.ms-ico{display:none}.mystrip>span:nth-child(2){flex-basis:100%}}
+.logo-mark{background:#000!important;object-fit:contain;display:block;padding:0}
+.logo-mark{width:40px;height:40px}
